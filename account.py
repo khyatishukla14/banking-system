@@ -1,21 +1,32 @@
 class Account:
-    def __init__(self, balance, account_no):
-        self.balance = balance
+    def __init__(self, name, account_no):
+        self.name = name
+        self.balance = 0
         self.account_no = account_no
-    def debit(self, amount):
-        self.balance -= amount
-        print("Rs.", amount, "was debited from your account")
-        print("Remaining balance is", self.get_balance())
+        print("Congratulations! New bank account created.")
+        print("Pls credit an initial sum")
     def credit(self, amount):
-        self.balance += amount
-        print("Rs.", amount, "was credited to your account")
-        print("Remaining balance is", self.get_balance())
+        if amount > 0:
+            self.balance += amount
+            print("Rs.", amount, "was credited to your account")
+            print("New balance is", self.get_balance())
+        else:
+            print("Invalid amount entered")  
+    def debit(self, amount):
+        if self.balance >= amount:
+            self.balance -= amount
+            print("Rs.", amount, "was debited from your account")
+            print("Remaining balance is", self.get_balance())
+        else:
+            print("Insufficient balance")
+       
     def get_balance(self):
         return self.balance
 
-acc1 = Account(10000, 12345) #10000 is the balance and 12345 is the account number
-print(acc1.account_no)
-print(acc1.balance)
-acc1.debit(1000)
-acc1.credit(4000)
-acc1.get_balance
+name = input("Enter account holder name: ")
+account_no = int(input("Enter account number: "))
+acc1 = Account(name, account_no)
+
+initial_amount = int(input("Enter initial amount to credit: "))
+acc1.credit(initial_amount)
+print("Final balance: ", acc1.get_balance())
